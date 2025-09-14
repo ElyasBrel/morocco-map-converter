@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,13 +36,28 @@
             </div>
 
             <div class="message-box" id="messageBox"></div>
+
+            <div class="coord-section">
+                <h2>Your Location & Destination</h2>
+                <button onclick="getCurrentLocation()">Show My Current Location</button>
+                <div id="currentLocationDisplay" style="margin-top: 10px; margin-bottom: 15px; font-style: italic; color: #555; text-align: left;"></div>
+
+                <h3 style="margin-top: 20px;">Set Destination (WGS84)</h3>
+                <label for="destLat">Latitude:</label>
+                <input type="number" id="destLat" placeholder="e.g., 34.020882">
+                <label for="destLon">Longitude:</label>
+                <input type="number" id="destLon" placeholder="e.g., -6.841650">
+                <button onclick="setDestinationAndDrawRoute()">Set Destination & Draw Line</button>
+                <button onclick="clearRoute()">Clear Route</button>
+            </div>
         </div>
 
         <div id="map"></div>
     </div>
 
     <!-- Google Maps API Loader (replace YOUR_API_KEY) -->
-    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD3MT3SgZgBHdSFa7-eNHsLkHwHFhHr4Ag&callback=initMap"></script>
+    <!-- Added &loading=async for better performance as per Google's recommendation -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD3MT3SgZgBHdSFa7-eNHsLkHwHFhHr4Ag&callback=initMap&loading=async"></script>
     <script src="script.js"></script>
 </body>
 </html>

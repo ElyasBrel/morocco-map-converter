@@ -20,7 +20,7 @@ body {
     text-align: center;
 }
 
-h1, h2 {
+h1, h2, h3 {
     color: #333;
     margin-top: 0;
 }
@@ -39,6 +39,7 @@ h1, h2 {
     margin-bottom: 5px;
     font-weight: bold;
     color: #555;
+    text-align: left; /* Align labels to left within section */
 }
 
 .coord-section input[type="number"] {
@@ -72,14 +73,14 @@ h1, h2 {
     flex-grow: 1; /* Allow map to take remaining space */
 }
 
+/* Enhanced message-box styling */
 .message-box {
     margin-top: 15px;
     padding: 10px;
     border-radius: 4px;
-    background-color: #f0f8ff;
-    color: #333;
-    border: 1px solid #add8e6;
     display: none; /* Hidden by default */
+    font-size: 0.9em;
+    text-align: left;
 }
 
 /* Responsive adjustments for larger screens */
@@ -88,13 +89,15 @@ h1, h2 {
         flex-direction: row;
     }
     #controls {
-        width: 350px; /* Fixed width for controls on larger screens */
+        width: 380px; /* Slightly wider controls for more elements */
         border-right: 1px solid #ddd;
         border-bottom: none;
-        flex-shrink: 0; /* Prevent controls from shrinking */
+        flex-shrink: 0;
+        overflow-y: auto; /* Allow scrolling if many controls */
+        max-height: 100vh; /* Ensure controls don't push off screen */
     }
     #map {
-        height: auto; /* Let flexbox handle height */
+        height: auto;
         flex-grow: 1;
     }
 }
