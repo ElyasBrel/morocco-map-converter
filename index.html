@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morocco Coordinate Converter Map</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Include proj4js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <div id="controls">
+            <h1>Morocco Map Converter</h1>
+
+            <div class="coord-section">
+                <h2>WGS84 (Lat/Lon)</h2>
+                <label for="wgs84Lat">Latitude:</label>
+                <input type="number" id="wgs84Lat" placeholder="e.g., 34.020882">
+                <label for="wgs84Lon">Longitude:</label>
+                <input type="number" id="wgs84Lon" placeholder="e.g., -6.841650">
+                <button onclick="convertWGS84To26191()">Convert to 26191</button>
+                <button onclick="goToWGS84OnMap()">Go to Map (WGS84)</button>
+            </div>
+
+            <div class="coord-section">
+                <h2>North Morocco (EPSG:26191)</h2>
+                <label for="epsg26191X">X (Easting):</label>
+                <input type="number" id="epsg26191X" placeholder="e.g., 494541.28">
+                <label for="epsg26191Y">Y (Northing):</label>
+                <input type="number" id="epsg26191Y" placeholder="e.g., 291176.70">
+                <button onclick="convert26191ToWGS84()">Convert to WGS84</button>
+                <button onclick="goTo26191OnMap()">Go to Map (26191)</button>
+            </div>
+
+            <div class="message-box" id="messageBox"></div>
+        </div>
+
+        <div id="map"></div>
+    </div>
+
+    <!-- Google Maps API Loader (replace YOUR_API_KEY) -->
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD3MT3SgZgBHdSFa7-eNHsLkHwHFhHr4Ag&callback=initMap"></script>
+    <script src="script.js"></script>
+</body>
+</html>
